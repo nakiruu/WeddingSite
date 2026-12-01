@@ -174,6 +174,17 @@ export const siteConfig = {
         icon: "pitcher",
         iconLabel: "Pitcher Set",
       },
+      {
+        id: "gallon-glass-pitcher",
+        brand: "CANGTUUNG",
+        name: "1 Gallon Glass Pitcher with Lid",
+        description:
+          "Large glass pitcher with handle and lid for iced tea, juice, coffee or homemade beverages. Fridge-friendly, holds cold or hot drinks.",
+        price: "$31.99",
+        url: "https://www.amazon.com/dp/B0GXYT85DQ",
+        icon: "pitcher",
+        iconLabel: "Glass Pitcher",
+      },
     ] satisfies Gift[],
   },
 
