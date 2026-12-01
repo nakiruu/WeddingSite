@@ -60,16 +60,18 @@ describe("siteConfig", () => {
 });
 
 describe("registry", () => {
-  it("carries the three gifts, in order", () => {
+  it("carries the four gifts, in order", () => {
     expect(siteConfig.registry.gifts.map((g) => g.id)).toEqual([
       "breville",
       "ninja",
       "kitchenaid",
+      "glass-pitcher-set",
     ]);
     expect(siteConfig.registry.gifts.map((g) => g.price)).toEqual([
       "$249.95",
       "$89.99",
       "$299.99",
+      "$29.99",
     ]);
   });
 

@@ -25,6 +25,14 @@ const paths: Record<Gift["icon"], React.ReactNode> = {
       <line x1="9" y1="6" x2="15" y2="6" />
     </>
   ),
+  pitcher: (
+    <>
+      <path d="M6 5h10l-1 15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 5Z" />
+      <path d="M16 8h2a2 2 0 0 1 0 5h-2" />
+      <path d="M5 5l1-2h10l1 2" />
+      <line x1="7" y1="11" x2="15" y2="11" />
+    </>
+  ),
 };
 
 export function GiftIcon({ name }: { name: Gift["icon"] }) {

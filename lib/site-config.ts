@@ -7,7 +7,7 @@ export type Gift = {
   description: string;
   price: string;
   url: string;
-  icon: "espresso" | "mixer" | "blender";
+  icon: "espresso" | "mixer" | "blender" | "pitcher";
   iconLabel: string;
 };
 export type Hotel = {
@@ -162,6 +162,17 @@ export const siteConfig = {
         url: "https://www.amazon.com/dp/B003OXNBYC",
         icon: "mixer",
         iconLabel: "Stand Mixer",
+      },
+      {
+        id: "glass-pitcher-set",
+        brand: "Amazon",
+        name: "Glass Pitcher Set with 6 Glasses",
+        description:
+          "6-piece set with a 1.5 L glass pitcher, lid and filter, six water glasses and a cup storage shelf.",
+        price: "$29.99",
+        url: "https://www.amazon.com/dp/B0GXZ22JM2",
+        icon: "pitcher",
+        iconLabel: "Pitcher Set",
       },
     ] satisfies Gift[],
   },
