@@ -52,6 +52,42 @@ describe("claimGiftAction", () => {
 });
 
 const { releaseGiftAction } = await import("@/app/registry/actions");
+const { listClaims } = await import("@/lib/db");
+const { siteConfig } = await import("@/lib/site-config");
+
+describe.each(["glass-pitcher-set", "gallon-glass-pitcher"])(
+  "newly added gift %s",
+  (id) => {
+    it("is on the registry", () => {
+      expect(siteConfig.registry.gifts.some((g) => g.id === id)).toBe(true);
+    });
+
+    it("saves the guest's name and a hashed release code", async () => {
+      const claim = await claimGiftAction(id, "  Dana Whitfield ");
+      expect(claim.ok).toBe(true);
+
+      const [row] = listClaims(getDb());
+      expect(row.itemId).toBe(id);
+      expect(row.claimedBy).toBe("Dana Whitfield");
+
+      const stored = getDb()
+        .prepare("SELECT release_code_hash FROM gift_claims WHERE item_id = ?")
+        .get(id) as { release_code_hash: string };
+      expect(stored.release_code_hash).toMatch(/^[0-9a-f]{64}$/);
+      if (claim.ok) expect(stored.release_code_hash).not.toContain(claim.releaseCode);
+    });
+
+    it("releases only with the right code", async () => {
+      const claim = await claimGiftAction(id, "Dana");
+      if (!claim.ok) throw new Error("claim failed");
+
+      expect((await releaseGiftAction(id, "AAAA-BBBB")).ok).toBe(false);
+      expect(await getClaimedIds()).toEqual([id]);
+      expect((await releaseGiftAction(id, claim.releaseCode)).ok).toBe(true);
+      expect(await getClaimedIds()).toEqual([]);
+    });
+  },
+);
 
 describe("releaseGiftAction", () => {
   it("cancels a claim when given the code from claiming", async () => {
