@@ -12,10 +12,7 @@ export type ReleaseGiftResult =
   | { ok: true; claimedIds: string[] }
   | { ok: false; message: string; claimedIds: string[] };
 
-// Placeholder cards are display-only, so they are never valid to claim.
-const VALID_IDS = new Set(
-  siteConfig.registry.gifts.filter((g) => !("placeholder" in g)).map((g) => g.id),
-);
+const VALID_IDS = new Set(siteConfig.registry.gifts.map((g) => g.id));
 
 export async function claimGiftAction(
   itemId: string,

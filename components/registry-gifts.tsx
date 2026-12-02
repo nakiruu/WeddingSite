@@ -110,16 +110,7 @@ export function RegistryGifts({
                   {gift.description}
                 </p>
 
-                {gift.placeholder ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-display text-[22px] text-muted-foreground">
-                      {gift.price}
-                    </span>
-                    <span className="px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-muted-foreground">
-                      Coming soon
-                    </span>
-                  </div>
-                ) : (
+                {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="font-display text-[22px] text-foreground">
                       {gift.price}
@@ -178,7 +169,7 @@ export function RegistryGifts({
                       </a>
                     </div>
                   </div>
-                )}
+                }
 
                 {claimed && (
                   <div className="mt-3 border-t border-border pt-3 text-right">
@@ -229,7 +220,9 @@ export function RegistryGifts({
             <path d="M7 17L17 7" />
             <path d="M7 7h10v10" />
           </svg>
-          <span className="sr-only">(opens our full Amazon registry in a new tab)</span>
+          <span className="sr-only">
+            (opens our full Amazon registry in a new tab)
+          </span>
         </a>
       </div>
 

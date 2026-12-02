@@ -83,8 +83,6 @@ describe("registry", () => {
     const ids = siteConfig.registry.gifts.map((g) => g.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const gift of siteConfig.registry.gifts) {
-      // A placeholder has no product to link to yet.
-      if ("placeholder" in gift) continue;
       expect(gift.url.startsWith("https://"), gift.id).toBe(true);
     }
   });

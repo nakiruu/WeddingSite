@@ -9,12 +9,6 @@ export type Gift = {
   url: string;
   icon: "espresso" | "mixer" | "blender" | "pitcher" | "gift" | "towel";
   iconLabel: string;
-  /**
-   * A card holding a spot for a gift not chosen yet: it renders "Coming soon"
-   * instead of Claim/View, and cannot be claimed. Delete this flag and fill in
-   * `url` and the other fields to turn it into a real gift.
-   */
-  placeholder?: boolean;
 };
 export type Hotel = {
   id: string;
