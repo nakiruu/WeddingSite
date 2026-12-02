@@ -60,13 +60,14 @@ describe("siteConfig", () => {
 });
 
 describe("registry", () => {
-  it("carries the five gifts, in order", () => {
+  it("carries the five gifts and a sixth placeholder, in order", () => {
     expect(siteConfig.registry.gifts.map((g) => g.id)).toEqual([
       "breville",
       "ninja",
       "kitchenaid",
       "glass-pitcher-set",
       "gallon-glass-pitcher",
+      "placeholder-6",
     ]);
     expect(siteConfig.registry.gifts.map((g) => g.price)).toEqual([
       "$249.95",
@@ -74,6 +75,7 @@ describe("registry", () => {
       "$299.99",
       "$29.99",
       "$31.99",
+      "—",
     ]);
   });
 
@@ -81,6 +83,8 @@ describe("registry", () => {
     const ids = siteConfig.registry.gifts.map((g) => g.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const gift of siteConfig.registry.gifts) {
+      // A placeholder has no product to link to yet.
+      if ("placeholder" in gift) continue;
       expect(gift.url.startsWith("https://"), gift.id).toBe(true);
     }
   });

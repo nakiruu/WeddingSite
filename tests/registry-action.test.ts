@@ -26,6 +26,12 @@ describe("claimGiftAction", () => {
     expect(result.claimedIds).toEqual(["breville"]);
   });
 
+  it("refuses to claim the placeholder card", async () => {
+    const result = await claimGiftAction("placeholder-6", "Dana");
+    expect(result.ok).toBe(false);
+    expect(await getClaimedIds()).toEqual([]);
+  });
+
   it("rejects an item id that is not on the registry", async () => {
     const result = await claimGiftAction("not-a-real-gift", "Dana");
     expect(result.ok).toBe(false);

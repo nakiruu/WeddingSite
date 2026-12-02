@@ -7,8 +7,14 @@ export type Gift = {
   description: string;
   price: string;
   url: string;
-  icon: "espresso" | "mixer" | "blender" | "pitcher";
+  icon: "espresso" | "mixer" | "blender" | "pitcher" | "gift";
   iconLabel: string;
+  /**
+   * A card holding a spot for a gift not chosen yet: it renders "Coming soon"
+   * instead of Claim/View, and cannot be claimed. Delete this flag and fill in
+   * `url` and the other fields to turn it into a real gift.
+   */
+  placeholder?: boolean;
 };
 export type Hotel = {
   id: string;
@@ -184,6 +190,18 @@ export const siteConfig = {
         url: "https://www.amazon.com/dp/B0GXYT85DQ",
         icon: "pitcher",
         iconLabel: "Glass Pitcher",
+      },
+      {
+        id: "placeholder-6",
+        brand: "Registry",
+        name: "More Gift Ideas Coming Soon",
+        description:
+          "We're still choosing our next favorite thing. Check back soon for another item on our wish list.",
+        price: "—",
+        url: "",
+        icon: "gift",
+        iconLabel: "Coming Soon",
+        placeholder: true,
       },
     ] satisfies Gift[],
   },

@@ -16,7 +16,8 @@ type Mode =
   | { kind: "claimed"; gift: Gift; code: string }
   | { kind: "release"; gift: Gift };
 
-const PANEL = "w-full max-w-sm border border-border bg-card p-8 text-center sm:p-10";
+const PANEL =
+  "w-full max-w-sm border border-border bg-card p-8 text-center sm:p-10";
 const GHOST_BUTTON =
   "border border-border px-6 py-2.5 font-sans text-xs uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:border-mulberry hover:text-mulberry-strong";
 const SOLID_BUTTON =
@@ -109,64 +110,75 @@ export function RegistryGifts({
                   {gift.description}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-display text-[22px] text-foreground">
-                    {gift.price}
-                  </span>
+                {gift.placeholder ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display text-[22px] text-muted-foreground">
+                      {gift.price}
+                    </span>
+                    <span className="px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-muted-foreground">
+                      Coming soon
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-display text-[22px] text-foreground">
+                      {gift.price}
+                    </span>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {claimed ? (
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-mulberry-strong">
+                    <div className="flex flex-wrap gap-1.5">
+                      {claimed ? (
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-mulberry-strong">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="size-3"
+                            aria-hidden="true"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Claimed
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setError(null);
+                            setName("");
+                            setMode({ kind: "claim", gift });
+                          }}
+                          className="inline-flex items-center gap-1.5 border border-mulberry px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-mulberry-strong transition-colors hover:bg-primary hover:text-primary-foreground"
+                        >
+                          Claim
+                        </button>
+                      )}
+
+                      <a
+                        href={gift.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-border px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:border-mulberry hover:text-mulberry-strong"
+                      >
+                        View
                         <svg
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
-                          className="size-3"
+                          className="size-2.5"
                           aria-hidden="true"
                         >
-                          <polyline points="20 6 9 17 4 12" />
+                          <path d="M7 17L17 7" />
+                          <path d="M7 7h10v10" />
                         </svg>
-                        Claimed
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setError(null);
-                          setName("");
-                          setMode({ kind: "claim", gift });
-                        }}
-                        className="inline-flex items-center gap-1.5 border border-mulberry px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-mulberry-strong transition-colors hover:bg-primary hover:text-primary-foreground"
-                      >
-                        Claim
-                      </button>
-                    )}
-
-                    <a
-                      href={gift.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-border px-4 py-2 font-sans text-[11px] uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:border-mulberry hover:text-mulberry-strong"
-                    >
-                      View
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        className="size-2.5"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 17L17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                      <span className="sr-only">
-                        {gift.name} on Amazon (opens in a new tab)
-                      </span>
-                    </a>
+                        <span className="sr-only">
+                          {gift.name} on Amazon (opens in a new tab)
+                        </span>
+                      </a>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {claimed && (
                   <div className="mt-3 border-t border-border pt-3 text-right">
@@ -248,7 +260,10 @@ export function RegistryGifts({
               </p>
 
               {error && (
-                <p role="alert" className="mb-4 font-sans text-sm text-destructive">
+                <p
+                  role="alert"
+                  className="mb-4 font-sans text-sm text-destructive"
+                >
                   {error}
                 </p>
               )}
@@ -278,8 +293,8 @@ export function RegistryGifts({
                 Thank you
               </h3>
               <p className="mb-6 font-sans text-[13px] leading-relaxed text-muted-foreground">
-                <span className="text-mulberry-strong">{mode.gift.name}</span> is
-                yours. If you change your mind, cancel it with this code:
+                <span className="text-mulberry-strong">{mode.gift.name}</span>{" "}
+                is yours. If you change your mind, cancel it with this code:
               </p>
 
               <p className="mb-3 font-display text-3xl tracking-[0.15em] text-foreground">
@@ -329,7 +344,10 @@ export function RegistryGifts({
               />
 
               {error && (
-                <p role="alert" className="mb-4 font-sans text-sm text-destructive">
+                <p
+                  role="alert"
+                  className="mb-4 font-sans text-sm text-destructive"
+                >
                   {error}
                 </p>
               )}
