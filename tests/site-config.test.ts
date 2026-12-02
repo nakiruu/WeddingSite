@@ -89,6 +89,12 @@ describe("registry", () => {
     }
   });
 
+  it("links the full Amazon registry", () => {
+    expect(siteConfig.registry.moreUrl).toBe(
+      "https://www.amazon.com/wedding/guest-view/1J3NA2L7URPDP",
+    );
+  });
+
   it("carries the honeymoon fund copy", () => {
     expect(siteConfig.registry.honeymoon.title).toBe("Honeymoon Fund");
     expect(siteConfig.registry.honeymoon.raised).toBe("$0 raised");

@@ -210,6 +210,27 @@ export function RegistryGifts({
             </div>
           );
         })}
+
+        <a
+          href={siteConfig.registry.moreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="col-span-full flex items-center justify-center gap-2 bg-card px-6 py-4 font-sans text-xs uppercase tracking-[0.08em] text-mulberry-strong transition-colors hover:bg-primary hover:text-primary-foreground"
+        >
+          See more on Amazon
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="size-3"
+            aria-hidden="true"
+          >
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+          <span className="sr-only">(opens our full Amazon registry in a new tab)</span>
+        </a>
       </div>
 
       {mode && (

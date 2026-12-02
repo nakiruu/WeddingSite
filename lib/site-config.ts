@@ -135,6 +135,8 @@ export const siteConfig = {
       raised: "$0 raised",
       contribute,
     },
+    /** Our full Amazon wedding registry, linked from the "See more" button. */
+    moreUrl: "https://www.amazon.com/wedding/guest-view/1J3NA2L7URPDP",
     gifts: [
       {
         id: "breville",
