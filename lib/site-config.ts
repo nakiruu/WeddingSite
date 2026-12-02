@@ -7,7 +7,7 @@ export type Gift = {
   description: string;
   price: string;
   url: string;
-  icon: "espresso" | "mixer" | "blender" | "pitcher" | "gift";
+  icon: "espresso" | "mixer" | "blender" | "pitcher" | "gift" | "towel";
   iconLabel: string;
   /**
    * A card holding a spot for a gift not chosen yet: it renders "Coming soon"
@@ -194,16 +194,15 @@ export const siteConfig = {
         iconLabel: "Glass Pitcher",
       },
       {
-        id: "placeholder-6",
-        brand: "Registry",
-        name: "More Gift Ideas Coming Soon",
+        id: "bath-towel-set",
+        brand: "American Soft Linen",
+        name: "4-Pack Turkish Cotton Bath Towel Set",
         description:
-          "We're still choosing our next favorite thing. Check back soon for another item on our wish list.",
-        price: "—",
-        url: "",
-        icon: "gift",
-        iconLabel: "Coming Soon",
-        placeholder: true,
+          "Four extra-large, extra-fluffy 100% Turkish cotton bath towels, 27 × 54 inches each.",
+        price: "$55.99",
+        url: "https://americansoftlinen.com/products/4-pack-bath-towel-set-turkish-cotton-bath-towels?variant=43782815351025",
+        icon: "towel",
+        iconLabel: "Bath Towels",
       },
     ] satisfies Gift[],
   },

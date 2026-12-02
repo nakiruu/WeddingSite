@@ -173,7 +173,7 @@ export function RegistryGifts({
                           <path d="M7 7h10v10" />
                         </svg>
                         <span className="sr-only">
-                          {gift.name} on Amazon (opens in a new tab)
+                          {gift.name} (opens in a new tab)
                         </span>
                       </a>
                     </div>

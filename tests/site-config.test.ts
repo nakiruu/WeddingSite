@@ -60,14 +60,14 @@ describe("siteConfig", () => {
 });
 
 describe("registry", () => {
-  it("carries the five gifts and a sixth placeholder, in order", () => {
+  it("carries the six gifts, in order", () => {
     expect(siteConfig.registry.gifts.map((g) => g.id)).toEqual([
       "breville",
       "ninja",
       "kitchenaid",
       "glass-pitcher-set",
       "gallon-glass-pitcher",
-      "placeholder-6",
+      "bath-towel-set",
     ]);
     expect(siteConfig.registry.gifts.map((g) => g.price)).toEqual([
       "$249.95",
@@ -75,7 +75,7 @@ describe("registry", () => {
       "$299.99",
       "$29.99",
       "$31.99",
-      "—",
+      "$55.99",
     ]);
   });
 

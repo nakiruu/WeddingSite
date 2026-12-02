@@ -42,6 +42,14 @@ const paths: Record<Gift["icon"], React.ReactNode> = {
       <path d="M12 8c2 0 5-1 5-3a2 2 0 0 0-3.5-1.3C12.5 4.7 12 8 12 8Z" />
     </>
   ),
+  towel: (
+    <>
+      <line x1="3" y1="4" x2="21" y2="4" />
+      <path d="M6 4v15a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4" />
+      <line x1="6" y1="16" x2="18" y2="16" />
+      <line x1="6" y1="18" x2="18" y2="18" />
+    </>
+  ),
 };
 
 export function GiftIcon({ name }: { name: Gift["icon"] }) {

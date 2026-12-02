@@ -26,12 +26,6 @@ describe("claimGiftAction", () => {
     expect(result.claimedIds).toEqual(["breville"]);
   });
 
-  it("refuses to claim the placeholder card", async () => {
-    const result = await claimGiftAction("placeholder-6", "Dana");
-    expect(result.ok).toBe(false);
-    expect(await getClaimedIds()).toEqual([]);
-  });
-
   it("rejects an item id that is not on the registry", async () => {
     const result = await claimGiftAction("not-a-real-gift", "Dana");
     expect(result.ok).toBe(false);
@@ -61,7 +55,7 @@ const { releaseGiftAction } = await import("@/app/registry/actions");
 const { listClaims } = await import("@/lib/db");
 const { siteConfig } = await import("@/lib/site-config");
 
-describe.each(["glass-pitcher-set", "gallon-glass-pitcher"])(
+describe.each(["glass-pitcher-set", "gallon-glass-pitcher", "bath-towel-set"])(
   "newly added gift %s",
   (id) => {
     it("is on the registry", () => {
